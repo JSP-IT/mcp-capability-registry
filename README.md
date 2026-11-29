@@ -1,5 +1,8 @@
 # MCP Capability Registry
 
+[![CI](https://github.com/JSP-IT/mcp-capability-registry/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/JSP-IT/mcp-capability-registry/actions/workflows/ci.yml)
+[![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
+
 MCP Capability Registry is a local-first, audit-friendly way to inventory and compare Model Context Protocol (MCP) server capabilities. It is designed for API governance, change review, and reproducible offline reporting.
 
 ## What it provides
