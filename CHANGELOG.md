@@ -7,6 +7,8 @@
 - CI audits the dependencies with `npm audit` and fails on known vulnerabilities of moderate or higher severity
 - Dependabot keeps the npm dependencies (weekly) and GitHub Actions (monthly) up to date
 - Updated the development-only transitive dependencies `cross-spawn` (7.1.2) and `minimatch` (11.0.12) to fix known vulnerabilities
+- Updated the development dependencies `eslint` and `@eslint/js` to 10 together; read errors now keep the original error as their `cause`
+- Dependabot updates `eslint` and `@eslint/js` as one group and leaves major versions of `@types/node` alone, because the types follow the oldest supported Node.js
 
 ## v0.1.0
 
