@@ -1,5 +1,13 @@
 # Changelog
 
+## Unreleased
+
+### Changed
+
+- CI audits the dependencies with `npm audit` and fails on known vulnerabilities of moderate or higher severity
+- Dependabot keeps the npm dependencies (weekly) and GitHub Actions (monthly) up to date
+- Updated the development-only transitive dependencies `cross-spawn` (7.1.2) and `minimatch` (11.0.12) to fix known vulnerabilities
+
 ## v0.1.0
 
 Initial public release.
