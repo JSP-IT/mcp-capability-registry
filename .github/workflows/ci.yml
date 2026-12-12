@@ -21,5 +21,9 @@ jobs:
           node-version: ${{ matrix.node-version }}
           cache: npm
       - run: npm ci
+      - name: Audit dependencies
+        # The package has no runtime dependencies, so the audit covers the build and test tools.
+        if: matrix.node-version == 24
+        run: npm audit --audit-level=moderate
       - run: npm run check
       - run: npm pack --dry-run
