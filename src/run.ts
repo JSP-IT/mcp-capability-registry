@@ -52,12 +52,12 @@ async function readJSON(path: string): Promise<unknown> {
     text = await readFile(path, "utf8");
   } catch (error) {
     const code = (error as NodeJS.ErrnoException).code;
-    throw new Error(code === "ENOENT" ? `${path}: file not found` : `${path}: ${(error as Error).message}`);
+    throw new Error(code === "ENOENT" ? `${path}: file not found` : `${path}: ${(error as Error).message}`, { cause: error });
   }
   try {
     return JSON.parse(text.charCodeAt(0) === 0xfeff ? text.slice(1) : text) as unknown;
   } catch (error) {
-    throw new Error(`${path}: invalid JSON (${(error as Error).message})`);
+    throw new Error(`${path}: invalid JSON (${(error as Error).message})`, { cause: error });
   }
 }
 
@@ -66,7 +66,7 @@ async function load(path: string) {
     return normalizeSnapshot(await readJSON(path));
   } catch (error) {
     const message = (error as Error).message;
-    throw new Error(message.startsWith(path) ? message : `${path}: ${message}`);
+    throw new Error(message.startsWith(path) ? message : `${path}: ${message}`, { cause: error });
   }
 }
 
